@@ -1,7 +1,8 @@
 import joblib
+import pandas as pd
 
 class Prediction:
-    def __init__(self, data):
+    def __init__(self, data: pd.DataFrame):
         self.data = data
 
     def model_pred(self):
