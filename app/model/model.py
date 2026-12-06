@@ -8,7 +8,7 @@ class Model:
         self.df = df
 
     def spliting_data(self):
-        self.X = self.df.drop(columns=['Diagnosis']).values
+        self.X = self.df.drop(columns=['Diagnosis', 'PatientID']).values
         self.y = self.df['Diagnosis'].values
 
     def learning_model(self):
