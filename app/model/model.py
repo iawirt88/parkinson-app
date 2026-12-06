@@ -6,6 +6,8 @@ RANDOM_STATE = 42
 class Model:
     def __init__(self, df: pd.DataFrame):
         self.df = df
+        self.spliting_data()
+        self.learning_model()
 
     def spliting_data(self):
         self.X = self.df.drop(columns=['Diagnosis']).values
@@ -16,11 +18,10 @@ class Model:
 
         self.model.fit(self.X, self.y)
 
-        joblib.dump(self.model, "model.joblib")
+        joblib.dump(self.model, "app/model/model.joblib")
 
-    def model_pred(self, X_for_pred: pd.DataFrame):
-        loaded_model = joblib.load("model.joblib")
-        return loaded_model.predict(X_for_pred)
+df = pd.read_csv('data/parkinsons_disease_train_data.csv')
+model = Model(df)
 
 
 
