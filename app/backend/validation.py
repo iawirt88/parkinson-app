@@ -66,7 +66,7 @@ def check_value(name, value):
         raise ValueError(f"{name}: поле не заполнено")
     try:
         if name in INTEGER_LIMITS or name in CATEGORIES:
-            number = int(text)
+            number = int(float(text))
         else:
             number = float(text.replace(",", "."))
     except ValueError:
@@ -100,7 +100,10 @@ def parse_patient(values):
 
 
 def validate_diagnosis(value):
-    if str(value).strip() != "0" and str(value).strip() != "1":
+    number = float(value)
+
+    if number != 0 and number != 1:
         raise ValueError("Diagnosis должен быть 0 или 1")
-    return int(value)
+
+    return int(number)
 
