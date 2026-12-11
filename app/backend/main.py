@@ -6,7 +6,7 @@ import pandas as pd
 from PyQt6.QtWidgets import QApplication, QTableWidgetItem, QTableWidget
 from PyQt6.QtCore import Qt, QObject
 from database import Database
-from pred_model import Prediction
+from app.model.pred_model import Prediction
 from validation import (
     FEATURES,
     INTEGER_LIMITS,
@@ -78,7 +78,7 @@ class Main(QObject):
             try:
                 if len(values) != 33 and len(values) != 34:
                     raise ValueError("Неправильное количество столбцов")
-                patient_id = int(values[0])
+                patient_id = int(float(values[0]))
                 if patient_id < 0 or patient_id in patient_ids:
                     raise ValueError("Неверный или повторяющийся ID")
                 patient_ids.add(patient_id)
@@ -247,15 +247,15 @@ class Main(QObject):
             table.setSortingEnabled(was_sorting)
 
     @staticmethod
-    async def predict_single_patient(values):
+    def predict_single_patient(values):
         patient = parse_patient(values)
         data = pd.DataFrame([patient], columns=FEATURES)
-        results = await asyncio.to_thread(Prediction(data).model_pred)
+        results = Prediction(data).model_pred()
         return int(results[0])
 
 
 if __name__ == "__main__":
-    from first_window import FirstWindow
+    from app.frontend.first_window import FirstWindow
     app = QApplication(sys.argv)
     loop = QEventLoop(app)
     asyncio.set_event_loop(loop)
