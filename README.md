@@ -32,18 +32,22 @@
 ---
 ## Запуск на macOS / Linux
 ```bash
-git clone <URL_репозитория>
+git clone <https://github.com/iawirt88/parkinson-app.git>
 cd parkinson-app
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python app/model/model.py
+python3 -m app.backend.main
 ```
 ---
 ## Запуск на Windows
 ```bash
-git clone <URL_репозитория>
+git clone <https://github.com/iawirt88/parkinson-app.git>
 cd parkinson-app
 python -m venv .venv
 .venv\Scripts\activate       
 pip install -r requirements.txt
+python app/model/model.py
+python -m app.backend.main
 ```
