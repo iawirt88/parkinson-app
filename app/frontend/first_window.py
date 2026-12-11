@@ -5,9 +5,9 @@ from PyQt6.QtWidgets import (
     QPushButton
 )
 from PyQt6.QtCore import Qt
-from main import Main
-from interface import MainWindow
-from patient_interface import PatientWindow
+from app.backend.main import Main
+from app.frontend.interface import MainWindow
+from app.frontend.patient_interface import PatientWindow
 
 
 class FirstWindow(QWidget):
@@ -61,5 +61,4 @@ class FirstWindow(QWidget):
         self.window = PatientWindow()
         self.window.show()
         self.hide()
-
-
+    

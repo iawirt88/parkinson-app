@@ -19,7 +19,7 @@ from PyQt6.QtWidgets import (
 
 )
 from PyQt6.QtCore import Qt
-from validation import (
+from app.backend.validation import (
     parse_patient, FEATURES, check_value,
     INTEGER_LIMITS, FLOAT_LIMITS, CATEGORIES
 )
@@ -71,8 +71,8 @@ class MainWindow(QMainWindow):
 
         main_layout.addLayout(button_layout)
 
-        self.loading = False
-        self.busy = False
+        self.loading = False  
+        self.busy = False 
         self.open_button.clicked.connect(self.open_file)
         self.add_button.clicked.connect(self.add_patient)
         self.delete_button.clicked.connect(self.delete_patient)
@@ -111,7 +111,7 @@ class MainWindow(QMainWindow):
 
         self.table.setHorizontalHeaderLabels(["PatientID"] + FEATURES + ["Diagnosis"])
 
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive) 
         self.table.horizontalHeader().setDefaultSectionSize(175)
         self.table.setAlternatingRowColors(True)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
@@ -160,7 +160,7 @@ class MainWindow(QMainWindow):
             }
         """)
 
-    @asyncSlot()
+    @asyncSlot() 
     async def open_file(self):
         file_path, _ = QFileDialog.getOpenFileName(
             self, "Выбрать файл", "", "CSV файлы (*.csv)"
@@ -168,8 +168,8 @@ class MainWindow(QMainWindow):
         if not file_path:
             return
 
-        self.loading = True
-        self.centralWidget().setEnabled(False)
+        self.loading = True 
+        self.centralWidget().setEnabled(False) 
         self.status_label.setText("Загрузка данных...")
 
         try:
@@ -195,7 +195,7 @@ class MainWindow(QMainWindow):
             self.sort_column = column
             self.sort_ascending = True
         # Приводим введённые значения к числам перед сортировкой.
-        self.table.blockSignals(True)
+        self.table.blockSignals(True) 
         try:
             for row in range(self.table.rowCount()):
                 item = self.table.item(row, column)
@@ -324,7 +324,7 @@ class MainWindow(QMainWindow):
                     self.table.scrollToItem(item)
                     self.status_label.setText("Пациент найден")
                     return
-        self.table.clearSelection()
+        self.table.clearSelection() 
         self.status_label.setText("Пациент не найден")
 
     def show_info(self):
