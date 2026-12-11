@@ -1,4 +1,3 @@
-from qasync import asyncSlot
 from PyQt6.QtWidgets import (
     QMainWindow,
     QWidget,
@@ -10,8 +9,8 @@ from PyQt6.QtWidgets import (
     QLineEdit,
     QComboBox,
 )
-from main import Main
-from validation import FEATURES, INTEGER_LIMITS, FLOAT_LIMITS, CATEGORIES, parse_patient
+from app.backend.main import Main
+from app.backend.validation import FEATURES, INTEGER_LIMITS, FLOAT_LIMITS, CATEGORIES, parse_patient
 
 
 NAMES = {"Age": "Возраст пациента в полных годах",
@@ -137,8 +136,8 @@ class PatientWindow(QMainWindow):
             }
         """)
 
-    @asyncSlot()
-    async def get_result(self):
+   
+    def get_result(self):
         values = []
         for name in FEATURES:
             field = self.fields[name]
@@ -164,7 +163,7 @@ class PatientWindow(QMainWindow):
         self.process_button.setEnabled(False)
         self.result_label.setText("Обработка данных...")
         try:
-            result = await Main.predict_single_patient(values)
+            result = Main.predict_single_patient(values)
             self.result_label.setText(f"Результат модели: {result}")
         except Exception as error:
             self.result_label.setText(f"Ошибка обработки: {error}")
