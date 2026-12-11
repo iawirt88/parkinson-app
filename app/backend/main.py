@@ -7,7 +7,7 @@ from PyQt6.QtWidgets import QApplication, QTableWidgetItem, QTableWidget
 from PyQt6.QtCore import Qt, QObject
 from app.backend.database import Database
 from app.model.pred_model import Prediction
-from validation import (
+from app.backend.validation import (
     FEATURES,
     INTEGER_LIMITS,
     CATEGORIES,

@@ -1,5 +1,5 @@
 import sqlite3
-from validation import FEATURES, INTEGER_LIMITS, FLOAT_LIMITS, CATEGORIES
+from app.backend.validation import FEATURES, INTEGER_LIMITS, FLOAT_LIMITS, CATEGORIES
 from pathlib import Path
 
 COLUMNS = ["PatientID"] + FEATURES + ["Diagnosis"]
