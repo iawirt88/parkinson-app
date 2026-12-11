@@ -6,5 +6,5 @@ class Prediction:
         self.data = data
 
     def model_pred(self):
-        loaded_model = joblib.load("model.joblib")
+        loaded_model = joblib.load("../app/model/model.joblib")
         return loaded_model.predict(self.data)
