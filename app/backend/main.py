@@ -251,7 +251,9 @@ class Main(QObject):
         patient = parse_patient(values)
         data = pd.DataFrame([patient], columns=FEATURES)
         results = Prediction(data).model_pred()
-        return int(results[0])
+        if int(results[0]):
+            return 'Предположительно болен'
+        return 'Предположительно не болен'
 
 
 if __name__ == "__main__":
