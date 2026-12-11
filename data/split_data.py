@@ -4,7 +4,7 @@ import pandas as pd
 df = pd.read_csv("data/parkinsons_disease_data.csv")
 
 train_df, test_df = train_test_split(
-    df.values,
+    df,
     test_size=0.2,
     stratify=df['Diagnosis'],
     random_state=42,
