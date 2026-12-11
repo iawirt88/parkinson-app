@@ -5,7 +5,7 @@ from qasync import QEventLoop, asyncSlot
 import pandas as pd
 from PyQt6.QtWidgets import QApplication, QTableWidgetItem, QTableWidget
 from PyQt6.QtCore import Qt, QObject
-from database import Database
+from app.backend.database import Database
 from app.model.pred_model import Prediction
 from validation import (
     FEATURES,
